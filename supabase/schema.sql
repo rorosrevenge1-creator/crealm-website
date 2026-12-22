@@ -183,6 +183,17 @@ alter table public.staff_notes enable row level security;
 drop policy if exists "staff only" on public.staff_notes;
 create policy "staff only" on public.staff_notes for all to authenticated using (is_staff()) with check (is_staff());
 
+-- ---------- access for the website ----------
+-- Let the website read and write the forum tables (row-level security still decides which rows).
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.categories, public.threads, public.posts to anon, authenticated;
+grant insert, update, delete on public.threads, public.posts to authenticated;
+grant insert, update, delete on public.categories to authenticated;
+grant update (mc_name, bio) on public.profiles to authenticated;
+grant select, insert, update, delete on public.staff_notes to authenticated;
+grant execute on function public.is_staff(), public.is_admin(), public.can_post(), public.category_visible(bigint), public.thread_open(bigint) to anon, authenticated;
+grant execute on function public.set_role(text, text) to authenticated;
+
 -- ---------- starting categories ----------
 insert into public.categories (slug, name, description, position, staff_only, staff_post_only) values
   ('announcements', 'Announcements', 'News and updates from the CRealm team.', 0, false, true),

@@ -1,331 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Player guide · CRealm</title>
-<meta name="description" content="Everything a new CRealm player needs for their first day: islands, the Atrium, currencies, skills, gear, invasions, events and the Bazaar.">
+<meta name="description" content="Everything a new CRealm player needs: islands, the Realm Hub, currencies, skills, gear, trials, invasions, events, the Bazaar and every command.">
 <link rel="canonical" href="https://crealm.net/guide/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CRealm">
+<meta property="og:title" content="Player guide · CRealm"><meta property="og:description" content="Everything a new CRealm player needs: islands, the Realm Hub, currencies, skills, gear, trials, invasions, events, the Bazaar and every command.">
+<meta property="og:url" content="https://crealm.net/guide/"><meta property="og:image" content="https://crealm.net/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04060d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/bar.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---sky:light-dark(#79a9e6,#16233f);--sky2:light-dark(#b8d6f7,#0c1428);
---bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#14213a,#eef3fb);--soft:light-dark(#4b5a74,#a9b6cc);
---card:light-dark(#f1f6fd,#18213a);--line:light-dark(#d9e4f3,#26314e);
---cyan:light-dark(#0f9fbf,#55e6ff);--mint:light-dark(#11956a,#65e6ad);--gold:light-dark(#b37800,#ffd478);--pink:light-dark(#d0306a,#ff788d);--violet:light-dark(#6c4ad6,#bea1ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Pixelify Sans",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:21px}
-p{margin:0 0 .8em;max-width:68ch}
-img{max-width:100%;display:block}
-code,kbd{font:600 .92em/1.3 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
-a{color:var(--cyan)}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18.5px;color:var(--soft)}
-.muted{color:var(--soft)}
-/* hero */
-.hero{background:linear-gradient(var(--sky),var(--sky2));color:#fff;padding-bottom:0}
-:root .hero{--ink:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
-.hero p{color:#eef5ff}
-.logo{font:700 clamp(46px,8vw,84px)/1 "Pixelify Sans",sans-serif;letter-spacing:2px;margin:0 0 10px;
- background:linear-gradient(90deg,#55e6ff,#8f7bff,#ff6fc4,#8f7bff,#55e6ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
- animation:flow 6s linear infinite;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(10,20,60,.35))}
-@keyframes flow{to{background-position:300% 0}}
-.isle{animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(10,30,80,.35))}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.ip{display:inline-flex;gap:10px;align-items:center;background:rgba(10,25,60,.35);border-radius:10px;padding:10px 14px;margin-top:8px;font-weight:800}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
-nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
-nav a:hover,nav a:focus-visible{background:var(--card)}
-.scroll{overflow-x:auto}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;counter-reset:s;margin-top:22px}
-.step{background:var(--card);border-radius:14px;padding:18px;position:relative}
-.step b{display:block;font:700 22px "Pixelify Sans",sans-serif;color:var(--cyan);margin-bottom:6px}
-/* grids */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.card{background:var(--card);border-radius:16px;padding:20px}
-.card h3{display:flex;gap:10px;align-items:center}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.alt{background:var(--card)}
-.alt .card{background:var(--bg)}
-.ico{width:34px;height:34px;flex:none;image-rendering:pixelated}
-/* currencies */
-.cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.cur .card{border-top:6px solid var(--c)}
-.cur .card h3{color:var(--c)}
-/* districts */
-.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:16px}
-.dist div{background:var(--bg);border-radius:12px;padding:14px;border-left:5px solid var(--c)}
-.dist strong{display:block}
-figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
-/* skill bars */
-.bars{display:grid;gap:10px;margin-top:10px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:700}
-.bar i{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:block}
-.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:7px;animation:fill 2.4s ease-out both}
-@keyframes fill{from{width:0}}
-/* invasion tiers */
-.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
-.tiers div{border-radius:10px;padding:10px 8px;text-align:center;font-weight:800;color:#fff;font-size:14px}
-/* bazaar book */
-.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-weight:700}
-.book h4{margin:0 0 6px;font:700 17px "Pixelify Sans",sans-serif}
-.row{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;margin-bottom:6px;background:var(--bg)}
-.row.flash{animation:flash 1.2s ease}
-@keyframes flash{30%{background:color-mix(in srgb,var(--gold) 45%,var(--bg))}}
-.buy{color:var(--mint)}.sell{color:var(--pink)}
-.tick{font-size:14px;color:var(--soft);min-height:1.6em;margin-top:6px}
-/* meteor */
-.sky{position:relative;height:120px;border-radius:12px;background:linear-gradient(#271a4f,#5a3d9a);overflow:hidden;margin-bottom:12px}
-.sky span{position:absolute;width:10px;height:10px;background:#ffd478;box-shadow:0 0 0 3px #ff9a3c;top:-20px;animation:fall 2.6s linear infinite}
-.sky span::after{content:"";position:absolute;right:8px;bottom:8px;width:46px;height:4px;background:linear-gradient(90deg,transparent,#ffd478);transform:rotate(45deg);transform-origin:right}
-@keyframes fall{to{transform:translate(-160px,170px)}}
-/* companions */
-.pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-.pet{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
-.pet svg{width:56px;height:56px;margin:0 auto 6px;display:block;animation:hover 3s ease-in-out infinite}
-.pet:nth-child(2n) svg{animation-delay:-1.5s}
-@keyframes hover{50%{transform:translateY(-8px)}}
-.pet strong{display:block}.pet small{color:var(--soft);font-size:14px}
-.prem{outline:2px solid var(--violet)}
-/* ranks */
-.ranks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.ranks span{font:700 17px "Pixelify Sans",sans-serif;padding:6px 12px;border-radius:8px;background:var(--bg)}
-.anim{background:linear-gradient(90deg,#55e6ff,#8f7bff,#ff6fc4,#55e6ff) 0 0/300% 100%!important;color:#fff;animation:flow 5s linear infinite}
-/* commands */
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft)}
-td:first-child{white-space:nowrap}
-footer{background:var(--sky2);text-align:center}
-@media(max-width:820px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.book{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body data-root="../" data-page="guide">
-<div class="sitebar" role="navigation" aria-label="Site"><div class="wrap">
- <a class="logo" href="../">CREALM</a>
- <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <div class="links"><a href="../#features">Features</a><a href="../guide/" aria-current="page">Guide</a><a href="../changelog/">Changelog</a><a href="../forums/">Forums</a><a class="staff-link" href="../staff/" hidden>Staff</a><a class="acct" href="../login/">Log in</a><a class="btn" href="../#join">Play now</a></div>
-</div></div>
-
-<header class="band hero">
- <div class="wrap">
-  <div>
-   <p class="logo">CREALM</p>
-   <h1>New player guide</h1>
-   <p class="lead" style="color:#eef5ff">Build a floating island, train eight skills, forge gear that evolves, and defend your home against invasions. This page covers everything you need for your first day.</p>
-   <p>Lost in-game? Type <code>/menu</code> to open the Command Center. Every feature on this page is one click away from there.</p>
-  </div>
-  <figure><img class="isle" src="../img/all-iso.webp" alt="Isometric render of the CRealm hub: a round floating island city with towers, cranes, balloons, a beach and a ring of sea" width="862" height="597"></figure>
- </div>
-</header>
-
-<nav aria-label="Sections"><div class="scroll">
- <a href="#start">First hour</a><a href="#atrium">The Atrium</a><a href="#money">Currencies</a><a href="#grow">Progression</a><a href="#island">Your island</a><a href="#play">Activities</a><a href="#trade">Trading</a><a href="#pets">Companions</a><a href="#ranks">Ranks</a><a href="#commands">Commands</a>
-</div></nav>
-
-<main>
-<section id="start" class="band"><div class="wrap">
- <h2>Your first hour</h2>
- <p class="lead">Follow these six steps and you will have an island, your first gear, and a steady income.</p>
- <div class="steps">
-  <div class="step"><b>1 · Get an island</b>Type <code>/is create</code>. You get your own protected starter island, and <code>/is</code> takes you home any time.</div>
-  <div class="step"><b>2 · Travel to a district</b>Type <code>/travel</code> and pick the Quarry, Grove, Field or Tidal Basin. The resource nodes there respawn, so gather freely.</div>
-  <div class="step"><b>3 · Level your skills</b>Every block, crop, fish and kill gives XP in one of eight skills. Check them with <code>/skills</code>.</div>
-  <div class="step"><b>4 · Claim collections</b>Gathered resources fill <code>/collections</code>. Each one has six milestones that pay out Flux.</div>
-  <div class="step"><b>5 · Forge your gear</b>Spend materials and Flux at <code>/forge</code> on unbreakable tools, weapons and armor.</div>
-  <div class="step"><b>6 · Do your contracts</b><code>/contracts</code> gives you three daily tasks for coins and Flux. They reset at midnight UTC.</div>
- </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div>
+<header class="nav"><div class="wrap bar">
+ <a class="brand" href="../" aria-label="CRealm home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55e6ff"/><stop offset=".55" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff6fc4"/></linearGradient></defs><path d="M16 3.2 24.6 13.6 16 28.8 7.4 13.6Z" fill="rgba(85,230,255,.08)" stroke="url(#lgn)" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 13.6h17.2M16 3.2l-3.4 10.4L16 28.8l3.4-15.2Z" fill="none" stroke="url(#lgn)" stroke-width="1.1" stroke-linejoin="round" opacity=".75"/><ellipse cx="16" cy="16.4" rx="14.2" ry="4.1" fill="none" stroke="url(#lgn)" stroke-width="1.2" transform="rotate(-16 16 16.4)"/><circle cx="28.4" cy="12.4" r="1.5" fill="#ffd478"/></svg><span>CREALM</span></a>
+ <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="links" aria-label="Site"><a href="../#features">Features</a><a href="../#world">The Hub</a><a href="../guide/" aria-current="page">Guide</a><a href="../changelog/">Changelog</a><a href="../forums/">Forums</a><a class="staff-link" href="../staff/" hidden>Staff</a><span class="sep" aria-hidden="true"></span><a class="acct" href="../login/">Log in</a><a class="btn" href="../#join">Play now</a></nav>
+</div></header>
+<main id="main">
+<section class="pagehead"><div class="wrap">
+ <img class="glowbg" src="../img/world/hub.webp" alt="" aria-hidden="true">
+ <p class="crumbs"><a href="../">Home</a><span aria-hidden="true">/</span><span>Player guide</span></p>
+ <p class="eyebrow"><span>CRealm 1.13.0</span>Player guide</p>
+ <h1>Everything for <em>your first day</em></h1>
+ <p class="lead">Islands, the hub, currencies, skills, gear, trials, invasions, events and the Bazaar. Lost in game? Type <code>/menu</code> to open the Command Center: every feature on this page is one click away from there.</p>
+ <div class="cta" style="margin-top:30px"><div class="ipbox "><span class="dot" aria-hidden="true"></span><span class="lbl">Java</span><span class="addr">play.crealm.net</span><button type="button" data-copy="play.crealm.net" aria-label="Copy server address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h3.5"/></svg>Copy</button></div></div>
 </div></section>
 
-<section id="atrium" class="band alt"><div class="wrap">
- <div class="split">
-  <div>
-   <h2>The Atrium: the hub city</h2>
-   <p>Everyone spawns on the central plaza. Ring roads and eight avenues lead to every district, with no long bridges to cross. The NPCs on the plaza open the main menus: the Realm Guide, Supply Exchange, Gear Forge, Trial Gate and Bazaar.</p>
-   <p>Use <code>/hub</code> to return here from anywhere.</p>
-   <div class="dist">
-    <div style="--c:var(--cyan)"><strong>Crystal Quarry</strong>Ores, gems and amethyst for Mining.</div>
-    <div style="--c:var(--mint)"><strong>Lumen Grove</strong>Oak, birch and spruce for Foraging.</div>
-    <div style="--c:var(--gold)"><strong>Verdant Field</strong>Wheat, carrots, potatoes and beetroot for Farming.</div>
-    <div style="--c:var(--violet)"><strong>Tidal Basin</strong>Cod and salmon for Fishing.</div>
-    <div style="--c:var(--pink)"><strong>Celestial Landing</strong>Where Celestial Events and the Void Incursion fights happen.</div>
+<div class="wrap guide">
+ <nav class="toc glass" aria-label="Guide sections"><h4>On this page</h4><a href="#start"><span>01</span>Your first hour</a><a href="#hub"><span>02</span>The Realm Hub</a><a href="#money"><span>03</span>Currencies</a><a href="#skills"><span>04</span>Skills and gear</a><a href="#island"><span>05</span>Your island</a><a href="#play"><span>06</span>Things to do</a><a href="#trials"><span>07</span>Trials</a><a href="#score"><span>08</span>Island Power Score</a><a href="#trade"><span>09</span>Trading</a><a href="#pets"><span>10</span>Companions</a><a href="#skins"><span>11</span>Skins</a><a href="#ranks"><span>12</span>Ranks</a><a href="#commands"><span>13</span>Commands</a><div class="progress"><i></i></div></nav>
+ <div>
+ <section id="start" class="gsec"><p class="eyebrow"><span>01</span>Quick start</p><h2>Your first hour</h2><p class="lead">Follow these six steps and you'll have an island, your first gear and a steady income.</p><div class="qsteps"><div class="card"><h3>Get an island</h3><p>Type <code>/is create</code>. You get your own protected starter island, and <code>/is</code> takes you home any time.</p></div><div class="card"><h3>Travel to a district</h3><p>Type <code>/travel</code> and pick the Crystal Quarry, Lumen Grove, Verdant Field, Tidal Basin or Dig Site.</p></div><div class="card"><h3>Level your skills</h3><p>Every block, crop, fish and kill gives XP in one of eight skills. Check them with <code>/skills</code>.</p></div><div class="card"><h3>Claim collections</h3><p>Gathered resources fill <code>/collections</code>. Each one has six milestones that pay out Flux.</p></div><div class="card"><h3>Forge your gear</h3><p>Spend materials and Flux at <code>/forge</code> on unbreakable tools, weapons and armor.</p></div><div class="card"><h3>Do your contracts</h3><p><code>/contracts</code> gives you three daily tasks for coins and Flux. They reset at midnight UTC.</p></div></div></section>
+
+ <section id="hub" class="gsec"><p class="eyebrow"><span>02</span>The hub</p><h2>The Realm Hub</h2>
+  <p class="lead">Everyone spawns in the Atrium, in front of the tiered fountain. Ring roads and avenues lead to every district. Use <code>/hub</code> to come back from anywhere and <code>/travel</code> to jump to a district.</p>
+  <div class="cards" style="margin-bottom:14px"><div class="card" style=--c:var(--mint)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span><h3>Personal resource nodes</h3><p>When you harvest a node, it empties only for you and regrows a few seconds later. Everyone else still sees it full, so nobody fights over the same tree.</p></div><div class="card" style=--c:var(--violet)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><path d="m12 7.5 1.7 2.8 2.8 1.7-2.8 1.7-1.7 2.8-1.7-2.8L7.5 12l2.8-1.7z"/></svg></span><h3>Resource mutations</h3><p>Some nodes glow. <b>Charged</b> nodes give double XP, <b>Prismatic</b> give +2 resources, <b>Resonant</b> give +1 Flux and <b>Celestial</b> give a guaranteed artifact. The first player to harvest one gets it. <code>/mutations</code></p></div></div>
+  <div class="districts"><div class="card district" style="--c:var(--pink)"><div class="img"><img src="../img/world/plaza.webp" alt="Render of The Atrium" loading="lazy"></div><div class="body"><small>Spawn plaza</small><h3>The Atrium</h3><p>Everyone spawns in front of the tiered fountain. The NPCs here open the Realm Guide, Supply Exchange, Gear Forge, Trial Gate and Bazaar.</p></div></div><div class="card district" style="--c:var(--violet)"><div class="img"><img src="../img/world/city.webp" alt="Render of Realm City" loading="lazy"></div><div class="body"><small>The city ring</small><h3>Realm City</h3><p>Eight landmark halls with interiors and rooftop features, plus office towers, apartments, a hotel with a rooftop pool, shop rows, townhouses and parks.</p></div></div><div class="card district" style="--c:var(--sky)"><div class="img"><img src="../img/world/quarry.webp" alt="Render of Crystal Quarry" loading="lazy"></div><div class="body"><small>Mining district</small><h3>Crystal Quarry</h3><p>Four terraces of ore around a deep pit with a lift tower and crystal spires. Under it all, the Deep Mine runs tunnels with ore veins in the walls.</p></div></div><div class="card district" style="--c:var(--mint)"><div class="img"><img src="../img/world/grove.webp" alt="Render of Lumen Grove" loading="lazy"></div><div class="body"><small>Foraging district</small><h3>Lumen Grove</h3><p>A dense mixed forest around a giant tree with two treehouse decks and a spiral stair. Every log node is a three-log trunk.</p></div></div><div class="card district" style="--c:var(--gold)"><div class="img"><img src="../img/world/field.webp" alt="Render of Verdant Field" loading="lazy"></div><div class="body"><small>Farming district</small><h3>Verdant Field</h3><p>Eight fenced plots of wheat, carrots, potatoes and beetroot around a market square with a well.</p></div></div><div class="card district" style="--c:var(--cyan)"><div class="img"><img src="../img/world/tidal.webp" alt="Render of Tidal Basin" loading="lazy"></div><div class="body"><small>Fishing district</small><h3>Tidal Basin</h3><p>A lagoon 80 blocks across with eight fishing piers, a lighthouse and a fish market on the shore.</p></div></div><div class="card district" style="--c:var(--amber)"><div class="img"><img src="../img/world/dig.webp" alt="Render of Dig Site" loading="lazy"></div><div class="body"><small>Excavation</small><h3>Dig Site</h3><p>Four levels deep, with a fossil in the dirt. Dig for resources and buried artifacts.</p></div></div><div class="card district" style="--c:var(--purple)"><div class="img"><img src="../img/world/landing.webp" alt="Render of Celestial Landing" loading="lazy"></div><div class="body"><small>Event arena</small><h3>Celestial Landing</h3><p>A rune floor ringed by obsidian spires under a floating halo. Meteorfall, Verdant Nova and the Void Incursion play out here.</p></div></div><div class="card district" style="--c:var(--ice)"><div class="img"><img src="../img/world/peak.webp" alt="Render of Skyfall Peak" loading="lazy"></div><div class="body"><small>Landmark</small><h3>Skyfall Peak</h3><p>A spiral trail climbs past a waterfall to an observatory on the summit, with the whole hub below you.</p></div></div><div class="card district" style="--c:var(--pink)"><div class="img"><img src="../img/world/funfair.webp" alt="Render of Funfair" loading="lazy"></div><div class="body"><small>Landmark</small><h3>Funfair</h3><p>A ferris wheel, a roller coaster, a carousel, a drop tower and food stalls on a checkered plaza.</p></div></div><div class="card district" style="--c:var(--rose)"><div class="img"><img src="../img/world/stadium.webp" alt="Render of Realm Stadium" loading="lazy"></div><div class="body"><small>Landmark</small><h3>Realm Stadium</h3><p>Roofed stands with walk-in tunnels, floodlights and a big scoreboard.</p></div></div></div></section>
+
+ <section id="money" class="gsec"><p class="eyebrow"><span>03</span>Money</p><h2>Four currencies</h2><p class="lead">Coins buy things, Flux buys progress, and the two kinds of shards are for special rewards.</p><div class="cards c4"><div class="card" style=--c:var(--gold)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.4-.8-1.4-1.2-2.6-1.2-1.5 0-2.6.7-2.6 1.7 0 2.4 5.4 1.2 5.4 3.8 0 1-1.1 1.8-2.8 1.8-1.3 0-2.3-.5-2.8-1.3"/></svg></span><h3>Coins</h3><p>Everyday money from selling, contracts, trials and events. Keep savings in /bank.</p></div><div class="card" style=--c:var(--violet)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.4-.8-1.4-1.2-2.6-1.2-1.5 0-2.6.7-2.6 1.7 0 2.4 5.4 1.2 5.4 3.8 0 1-1.1 1.8-2.8 1.8-1.3 0-2.3-.5-2.8-1.3"/></svg></span><h3>Flux</h3><p>The progression currency for forging, research and defense robots.</p></div><div class="card" style=--c:var(--cyan)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.4-.8-1.4-1.2-2.6-1.2-1.5 0-2.6.7-2.6 1.7 0 2.4 5.4 1.2 5.4 3.8 0 1-1.1 1.8-2.8 1.8-1.3 0-2.3-.5-2.8-1.3"/></svg></span><h3>Aether Shards</h3><p>Rare. From top-3 event and championship finishes, high-tier invasions, Trials IV and V, and rare node drops.</p></div><div class="card" style=--c:var(--pink)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.4-.8-1.4-1.2-2.6-1.2-1.5 0-2.6.7-2.6 1.7 0 2.4 5.4 1.2 5.4 3.8 0 1-1.1 1.8-2.8 1.8-1.3 0-2.3-.5-2.8-1.3"/></svg></span><h3>Invasion Shards</h3><p>Earned by defending your island. Spend them in the /armory.</p></div></div></section>
+
+ <section id="skills" class="gsec"><p class="eyebrow"><span>04</span>Progression</p><h2>Skills and gear</h2>
+  <p class="lead">Your eight skill levels add up to your Realm Level, which unlocks gear, research and Ascension.</p>
+  <div class="skilltable" style="margin-bottom:14px"><div style="--c:var(--sky)"><i></i><div><b>Mining</b><span>Ores and gems in the Crystal Quarry and the Deep Mine.</span></div></div><div style="--c:var(--mint)"><i></i><div><b>Foraging</b><span>Logs in Lumen Grove.</span></div></div><div style="--c:var(--gold)"><i></i><div><b>Farming</b><span>Wheat, carrots, potatoes and beetroot in Verdant Field.</span></div></div><div style="--c:var(--rose)"><i></i><div><b>Combat</b><span>Trials, invasions and event fights.</span></div></div><div style="--c:var(--cyan)"><i></i><div><b>Fishing</b><span>Cod, salmon and rare catches in the Tidal Basin.</span></div></div><div style="--c:var(--violet)"><i></i><div><b>Crafting</b><span>Forging gear at the Gear Forge.</span></div></div><div style="--c:var(--pink)"><i></i><div><b>Defense</b><span>Holding off Island Invasions.</span></div></div><div style="--c:var(--amber)"><i></i><div><b>Excavation</b><span>Digging for buried artifacts at the Dig Site.</span></div></div></div>
+  <div class="cards">
+   <div class="card" style=--c:var(--cyan)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5 20 8l-8.6 8.6-4-4L16 4z"/><path d="m6 13.5 4.5 4.5M5 19l2.5-2.5M4 20l1 0"/></svg></span><h3>Gear Forge and relics</h3><p>Forged gear is unbreakable and gains relic XP as you use it. At relic level 3 you choose a permanent evolution path, and at levels 1, 5 and 10 it changes how it looks.</p><div class=cmds><code>/forge</code><code>/relics</code></div></div>
+   <div class="card" style=--c:var(--gold)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg></span><h3>Item Mastery</h3><p>Use a forged item to raise its mastery from Initiated to Perfected. Each tier has goals and rewards, and the top tiers give the item a new look.</p><div class=cmds><code>/mastery</code></div></div>
+   <div class="card" style=--c:var(--pink)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11L21 9l-9 11.5L3 9z"/><path d="M3 9h18M9.5 3.5 12 20.5l2.5-17"/></svg></span><h3>Augments and artifacts</h3><p>Hidden artifacts turn up while you gather. Appraise them for fragments, then socket augment cores into your relics.</p><div class=cmds><code>/artifacts</code><code>/augments</code></div></div>
+   <div class="card" style=--c:var(--mint)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2l-5.2 8.9A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9.2V3"/><path d="M7.4 15h9.2"/></svg></span><h3>Research trees</h3><p>Five branches: Mining, Cultivation, Combat, Automation and Defense. Each node has ranks you buy with resources and Flux.</p><div class=cmds><code>/research</code></div></div>
+   <div class="card" style=--c:var(--violet)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><h3>Ascension</h3><p>Ascend at Realm Level 30, 60, 90, 120 and 150 to become Initiate, Vanguard, Paragon, Transcendent and then Celestial. You keep everything and gain permanent bonuses.</p><div class=cmds><code>/ascension</code></div></div>
+  </div></section>
+
+ <section id="island" class="gsec"><p class="eyebrow"><span>05</span>Home</p><h2>Your island</h2>
+  <p class="lead">Your island is protected: only your crew can build on it. Invite friends with <code>/is invite &lt;name&gt;</code> (4 members by default) and open it to visitors with <code>/is public</code>.</p>
+  <div class="cards">
+   <div class="card district" style="--c:var(--mint)"><div class="img"><img src="../img/world/starter.webp" alt="Render of a new starter island" loading="lazy"></div><div class="body"><small>New islands</small><h3>The starter island</h3><p>A round island with a lily pond, a flower garden, lantern posts and a small dock, plus a chest, a tree and ores to get you going.</p></div></div>
+   <div class="card" style=--c:var(--amber)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><h3>Generators</h3><p>Machines that keep making resources, even while you're away. Upgrade their tiers and storage.</p><div class=cmds><code>/generators</code></div></div>
+   <div class="card" style=--c:var(--cyan)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span><h3>Nexus Reactor</h3><p>A shared island core with 5 tiers. Fuel it for faster generators, more skill XP and extra defense robot slots.</p><div class=cmds><code>/reactor</code></div></div>
+  </div></section>
+
+ <section id="play" class="gsec"><p class="eyebrow"><span>06</span>Activities</p><h2>Things to do</h2>
+  <div class="cards c2">
+   <div class="card" style=--c:var(--violet)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><path d="m12 7.5 1.7 2.8 2.8 1.7-2.8 1.7-1.7 2.8-1.7-2.8L7.5 12l2.8-1.7z"/></svg></span><h3>Celestial Events</h3><p>Server-wide events rotate on a timer. <b>Meteorfall</b> has you mine meteor cores, <b>Verdant Nova</b> has you gather crops and logs, and the <b>Void Incursion</b> has you fight at the Celestial Landing. The top 3 earn Aether Shards.</p><div class=cmds><code>/event</code></div></div>
+   <div class="card" style=--c:var(--rose)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.4 3 8 7 9.8 4-1.8 7-5.4 7-9.8V6z"/><path d="m9 12 2 2 4-4.5"/></svg></span><h3>Island Invasions</h3><p>Enemy factions land on your island and march on your Nexus Reactor. Fight them off with your crew and your defense robots: the Guard Bot (8 Flux) and the Arc Bot (12 Flux, fires guardian lasers). A destroyed robot is gone for good.</p><div class=tiers style='margin:4px 0 14px'><div style="--c:#65e6ad">Breach<small>Tier 1</small></div><div style="--c:#55b8ff">Incursion<small>Tier 2</small></div><div style="--c:#be78ff">Assault<small>Tier 3</small></div><div style="--c:#ffaa00">Cataclysm<small>Tier 4</small></div><div style="--c:#ff55cc">Extinction<small>Tier 5</small></div></div><div class=cmds><code>/invasion</code><code>/armory</code></div></div>
+   <div class="card" style=--c:var(--gold)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13.5V17M8.5 20.5h7M10 17h4"/></svg></span><h3>Weekly Championships</h3><p>Five leaderboards that reset weekly: Resource Rush, Circuit Master, Flux Hunter, Industrial Leader and Circuit Champion. The top 3 in each win coins, Flux and Aether Shards.</p><div class=cmds><code>/weekly</code></div></div>
+   <div class="card" style=--c:var(--mint)><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><h3>Daily contracts</h3><p>Three gathering and combat tasks a day. It's the easiest steady source of Flux for new players.</p><div class=cmds><code>/contracts</code></div></div>
+  </div></section>
+
+ <section id="trials" class="gsec"><p class="eyebrow"><span>07</span>The Hollow Circuit</p><h2>Five trials</h2>
+  <p class="lead">Solo arenas with waves of mobs and a boss at the end. Each one unlocks after you clear the one before it and reach the Combat level shown. Bosses telegraph every ability about 1.5 seconds ahead, so watch for the warning. Use <code>/trial</code> or <code>/trial &lt;1-5&gt;</code>.</p>
+  <div class="prose glass" style="padding:8px 8px 0"><div class="tablewrap" style="margin:0;border:0"><table><thead><tr><th>Trial</th><th>Arena</th><th>Boss</th><th>Waves</th><th>Time</th><th>Unlock</th><th>Reward</th></tr></thead><tbody><tr><td>I</td><td>The Cinder Ring</td><td>Null Sentinel</td><td>3 + boss</td><td>8 min</td><td>Open</td><td>250 · 3 Flux</td></tr><tr><td>II</td><td>The Sunken Vault</td><td>Tide Warden</td><td>4 + boss</td><td>10 min</td><td>Combat 10</td><td>600 · 6 Flux</td></tr><tr><td>III</td><td>The Ember Foundry</td><td>Forge Tyrant</td><td>5 + boss</td><td>12 min</td><td>Combat 20</td><td>1,200 · 10 Flux</td></tr><tr><td>IV</td><td>The Frost Spire</td><td>Rime Colossus</td><td>5 + boss</td><td>14 min</td><td>Combat 30</td><td>2,500 · 16 Flux</td></tr><tr><td>V</td><td>The Void Crown</td><td>The Hollow King</td><td>6 + boss</td><td>16 min</td><td>Combat 40</td><td>5,000 · 25 Flux</td></tr></tbody></table></div></div></section>
+
+ <section id="score" class="gsec"><p class="eyebrow"><span>08</span>Leaderboard</p><h2>Island Power Score</h2>
+  <p class="lead"><code>/is top</code> ranks islands by real progress, up to 100,000 points. Your Island Level is your score divided by 1,000. A crew's score uses 75% of its best member plus 25% of its top members' average, so weaker members never lower it.</p>
+  <div class="prose glass" style="padding:8px 8px 0"><div class="tablewrap" style="margin:0;border:0"><table><thead><tr><th>Category</th><th>Max points</th></tr></thead><tbody><tr><td>Skills</td><td>20,000</td></tr><tr><td>Trials and Combat</td><td>20,000</td></tr><tr><td>Research</td><td>15,000</td></tr><tr><td>Island Challenges</td><td>10,000</td></tr><tr><td>Nexus Reactor</td><td>10,000</td></tr><tr><td>Equipment</td><td>10,000</td></tr><tr><td>Island Value</td><td>5,000</td></tr><tr><td>Collections and Artifacts</td><td>5,000</td></tr><tr><td>Island Upgrades</td><td>3,000</td></tr><tr><td>Events</td><td>2,000</td></tr></tbody></table></div></div></section>
+
+ <section id="trade" class="gsec"><p class="eyebrow"><span>09</span>Economy</p><h2>Trading and the Bazaar</h2>
+  <p class="lead">The Bazaar is a player-run market for every gatherable resource. Prices move with supply and demand, so you can flip items for profit. Open it with <code>/bazaar</code> or at the Bazaar NPC in the Atrium.</p>
+  <div class="split" style="align-items:start;gap:14px">
+   <div class="cards" style="grid-template-columns:1fr">
+    <div class="card" style=--c:var(--mint)><h3>Buy orders</h3><p>Choose how many and the most you'll pay per item. Your coins are held, and the order fills as sellers meet your price. A higher price fills faster.</p></div>
+    <div class="card" style=--c:var(--rose)><h3>Sell offers</h3><p>Choose how many and the least you'll accept. Your items are held, and the offer fills as buyers arrive. A lower price fills faster.</p></div>
+    <div class="card"><h3>Instant buy and sell</h3><p>Fill right away at the best available price. Filled orders wait in My Orders, so you can collect after logging off. Sellers pay a small tax.</p></div>
    </div>
+   <div class="glass edge book" data-orderbook><div class="bh"><h3>Diamond · order book</h3><span class="hud">Example</span></div><div class="cols"><div><h4 class="buy">Buy orders</h4><div class="bo"></div></div><div><h4 class="sell">Sell offers</h4><div class="so"></div></div></div><p class="tick" aria-live="off"></p></div>
   </div>
-  <figure><img src="../img/city.webp" alt="Render of the hub centre: the spawn plaza ringed by roads, colourful towers, cranes and floating balloons" width="812" height="696" loading="lazy"><figcaption>The spawn plaza and city ring. The funfair, stadium and peak sit on the diagonals.</figcaption></figure>
+  <div class="cards" style="margin-top:14px"><div class="card"><h3>Supply Exchange</h3><p>The NPC shop. It buys and sells fixed lots at set prices, so it's always available. <code>/shop</code></p></div><div class="card"><h3>Auction House</h3><p>Sell forged gear or any item for 24 hours. Hold the item and type <code>/auction sell &lt;price&gt;</code>.</p></div><div class="card"><h3>Vault Bank</h3><p>Keep your savings apart from your spending wallet. <code>/bank deposit &lt;amount&gt;</code></p></div></div></section>
+
+ <section id="pets" class="gsec"><p class="eyebrow"><span>10</span>Companions</p><h2>Companions</h2><p class="lead">Your companion floats beside you as a mini mob and gives a passive bonus. Equip one at a time with <code>/companions</code>.</p><div class="pets"><div class="pet"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="3" width="8" height="8" fill="#55c8ff"/><rect x="1" y="5" width="3" height="4" fill="#bfe9ff"/><rect x="12" y="5" width="3" height="4" fill="#bfe9ff"/><rect x="5" y="6" width="2" height="2" fill="#14213a"/><rect x="9" y="6" width="2" height="2" fill="#14213a"/></svg><b>Data Sprite</b><small>+10% all skill XP</small><span class="cost">250 coins</span></div><div class="pet"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="12" fill="#c9cfd6"/><rect x="2" y="7" width="2" height="6" fill="#a9b0b8"/><rect x="12" y="7" width="2" height="6" fill="#a9b0b8"/><rect x="7" y="9" width="2" height="2" fill="#b07de0"/><rect x="5" y="6" width="2" height="2" fill="#d0306a"/><rect x="9" y="6" width="2" height="2" fill="#d0306a"/></svg><b>Prism Golem</b><small>15% chance of extra ore</small><span class="cost">500 coins</span></div><div class="pet"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="3" width="8" height="7" fill="#ffc23a"/><rect x="3" y="11" width="2" height="3" fill="#ff8a1c"/><rect x="7" y="11" width="2" height="4" fill="#ff8a1c"/><rect x="11" y="11" width="2" height="3" fill="#ff8a1c"/><rect x="5" y="6" width="2" height="2" fill="#3a1d00"/><rect x="9" y="6" width="2" height="2" fill="#3a1d00"/></svg><b>Ember Wisp</b><small>+10% trial damage</small><span class="cost">750 coins</span></div><div class="pet"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="8" height="8" fill="#9fd8ff"/><rect x="2" y="2" width="12" height="2" fill="#e8f6ff"/><rect x="6" y="12" width="4" height="2" fill="#7ab6e0"/><rect x="5" y="6" width="2" height="2" fill="#14213a"/><rect x="9" y="6" width="2" height="2" fill="#14213a"/></svg><b>Aegis Drone</b><small>+10% trial resistance</small><span class="cost">1,000 coins</span></div><div class="pet prem"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="3" width="8" height="7" fill="#2a2a2e"/><rect x="0" y="4" width="4" height="4" fill="#3a3a40"/><rect x="12" y="4" width="4" height="4" fill="#3a3a40"/><rect x="6" y="10" width="4" height="5" fill="#2a2a2e"/><rect x="5" y="6" width="2" height="2" fill="#7ff0ff"/><rect x="9" y="6" width="2" height="2" fill="#7ff0ff"/></svg><b>Mini Wither</b><small>+12% damage, +5% XP</small><span class="cost">150 Aether Shards</span></div><div class="pet prem"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="5" width="10" height="7" fill="#ffd24a"/><rect x="6" y="5" width="2" height="7" fill="#3a2a10"/><rect x="10" y="5" width="2" height="7" fill="#3a2a10"/><rect x="5" y="2" width="6" height="3" fill="#e6f6ff"/><rect x="5" y="6" width="2" height="2" fill="#14213a"/><rect x="9" y="6" width="2" height="2" fill="#14213a"/></svg><b>Mini Bee</b><small>+8% skill XP</small><span class="cost">100 Aether Shards</span></div><div class="pet prem"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="#f4f4f4"/><rect x="2" y="2" width="3" height="3" fill="#222"/><rect x="11" y="2" width="3" height="3" fill="#222"/><rect x="4" y="5" width="4" height="4" fill="#222"/><rect x="8" y="5" width="4" height="4" fill="#222"/><rect x="7" y="10" width="2" height="1" fill="#222"/><rect x="5" y="6" width="2" height="2" fill="#fff"/><rect x="9" y="6" width="2" height="2" fill="#fff"/></svg><b>Mini Panda</b><small>+10% XP, +10% damage, +5% resistance</small><span class="cost">250 Aether Shards</span></div></div></section>
+
+ <section id="skins" class="gsec"><p class="eyebrow"><span>11</span>Transmog</p><h2>Skins</h2><p class="lead">Change how your gear looks without changing its stats. Skins cost 60 Aether Shards per tool or weapon and 120 per armor set, stay on your account forever, and a full collection unlocks its particle trail. Open <code>/transmog</code>.</p><div class="cards"><div class="card" style="--c:#9d8cff"><h3><span style="width:9px;height:9px;border-radius:50%;background:#9d8cff;box-shadow:0 0 10px #9d8cff"></span>Astral Monarch</h3><p>Star guards and deep-space blues. A star crown and a tilted halo with orbiting stars.</p></div><div class="card" style="--c:#55b8ff"><h3><span style="width:9px;height:9px;border-radius:50%;background:#55b8ff;box-shadow:0 0 10px #55b8ff"></span>Nexus Sentinel</h3><p>Hex circuitry and steel. A glowing scanning visor, ear modules and antenna fins.</p></div><div class="card" style="--c:#ffd478"><h3><span style="width:9px;height:9px;border-radius:50%;background:#ffd478;box-shadow:0 0 10px #ffd478"></span>Solar Ascendant</h3><p>Sun discs in ivory and gold. A sun diadem and a large sun-ray halo.</p></div><div class="card" style="--c:#be78ff"><h3><span style="width:9px;height:9px;border-radius:50%;background:#be78ff;box-shadow:0 0 10px #be78ff"></span>Void Sovereign</h3><p>Void eyes and jagged edges. Curling horns with glowing tips, crown spikes and pulsing eye slits.</p></div><div class="card" style="--c:#9fd8ff"><h3><span style="width:9px;height:9px;border-radius:50%;background:#9fd8ff;box-shadow:0 0 10px #9fd8ff"></span>Cryogenic Warden</h3><p>Ice shards and frost. A crown of ice crystals with traveling glints.</p></div><div class="card" style="--c:#ff8a4c"><h3><span style="width:9px;height:9px;border-radius:50%;background:#ff8a4c;box-shadow:0 0 10px #ff8a4c"></span>Emberforged</h3><p>A reaper scythe and lava-cracked iron. Bull horns and an animated flame crest.</p></div><div class="card" style="--c:#ffc04a"><h3><span style="width:9px;height:9px;border-radius:50%;background:#ffc04a;box-shadow:0 0 10px #ffc04a"></span>Dawnseraph</h3><p>Sun-gold, ivory and crimson, inspired by the rising sun. A radiant sun-crest helmet, plus feathered wings on your back.</p></div></div></section>
+
+ <section id="ranks" class="gsec"><p class="eyebrow"><span>12</span>Ranks</p><h2>Ranks</h2><p class="lead">Ranks show before your name in chat, in tab and on your nametag. CREALM, creator and staff prefixes animate. Use <code>/rank</code> to preview them all.</p><div class="ranks"><span style="color:#8e9bb5">STARDUST</span><span style="color:#ff9a3c">METEOR</span><span style="color:#2bb8d6">COMET</span><span style="color:#d9a400">NOVA</span><span style="color:#e0459f">SUPERNOVA</span><span class="anim">CREALM</span></div><p class="muted">Creators: <b>MEDIA</b> and <b>STREAMER</b>, with the same perks as CREALM. Staff: <b>HELPER</b>, <b>MOD</b>, <b>ADMIN</b> and <b>OWNER</b>.</p></section>
+
+ <section id="commands" class="gsec"><p class="eyebrow"><span>13</span>Reference</p><h2>Command list</h2>
+  <label class="cmdsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr">Search commands</span><input id="cmdq" type="search" placeholder="Search commands, like bazaar or island" autocomplete="off"></label>
+  <div class="cmdtable"><div><code>/menu</code><span>Command Center with every feature</span></div><div><code>/guide</code><span>In-game field guide</span></div><div><code>/is create · /is</code><span>Create your island or go home</span></div><div><code>/is invite · accept · kick · leave</code><span>Manage your crew</span></div><div><code>/is public · visit &lt;name&gt;</code><span>Open your island or visit others</span></div><div><code>/is top</code><span>Island Power Score leaderboard</span></div><div><code>/hub</code><span>Return to the Atrium</span></div><div><code>/travel</code><span>Teleport to a district</span></div><div><code>/skills</code><span>Skill levels and training tips</span></div><div><code>/collections</code><span>Claim collection milestones</span></div><div><code>/forge · /relics</code><span>Craft gear and evolve relics</span></div><div><code>/mastery</code><span>Item Mastery progress and rewards</span></div><div><code>/augments · /artifacts</code><span>Socket cores and appraise finds</span></div><div><code>/generators</code><span>Manage resource generators</span></div><div><code>/reactor · /research</code><span>Island reactor and research trees</span></div><div><code>/companions</code><span>Equip a companion</span></div><div><code>/transmog</code><span>Gear skins and your wardrobe</span></div><div><code>/contracts</code><span>Daily tasks</span></div><div><code>/trial · /trial &lt;1-5&gt;</code><span>The Hollow Circuit trials</span></div><div><code>/event</code><span>Celestial Events</span></div><div><code>/invasion · /armory</code><span>Island defense and invasion gear</span></div><div><code>/weekly · /leaderboard</code><span>Championships and rankings</span></div><div><code>/stats · /ascension</code><span>Your stats and permanent progression</span></div><div><code>/bazaar</code><span>Buy orders and sell offers</span></div><div><code>/shop · /auction · /bank</code><span>NPC shop, auction house, bank</span></div><div><code>/rank</code><span>Preview every rank</span></div></div></section>
  </div>
-</div></section>
-
-<section id="money" class="band"><div class="wrap">
- <h2>Four currencies</h2>
- <p class="lead">You'll see these on your scoreboard. Each one buys something different.</p>
- <div class="cur">
-  <div class="card" style="--c:var(--gold)"><h3>Coins</h3>The everyday money. Earn coins by selling resources, from contracts, trials and events, and through the Bazaar. Store them safely with <code>/bank</code>.</div>
-  <div class="card" style="--c:var(--violet)"><h3>Flux</h3>The progression currency. It comes from collection milestones, contracts, trial wins, events and Resonant nodes. Spend it on forging, research and defense robots.</div>
-  <div class="card" style="--c:var(--cyan)"><h3>Aether Shards</h3>The rare premium currency, used for premium companions. Earn it from top 3 places in events and the weekly championships, high-tier invasion wins, and a 1-in-2,000 drop from hub nodes.</div>
-  <div class="card" style="--c:var(--pink)"><h3>Invasion Shards</h3>Earned by defending your island. Spend them in the <code>/armory</code> on invasion gear.</div>
+</div>
+</main><footer class="foot"><div class="wrap">
+ <div class="cols">
+  <div class="about"><a class="brand" href="../" aria-label="CRealm home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55e6ff"/><stop offset=".55" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff6fc4"/></linearGradient></defs><path d="M16 3.2 24.6 13.6 16 28.8 7.4 13.6Z" fill="rgba(85,230,255,.08)" stroke="url(#lgf)" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 13.6h17.2M16 3.2l-3.4 10.4L16 28.8l3.4-15.2Z" fill="none" stroke="url(#lgf)" stroke-width="1.1" stroke-linejoin="round" opacity=".75"/><ellipse cx="16" cy="16.4" rx="14.2" ry="4.1" fill="none" stroke="url(#lgf)" stroke-width="1.2" transform="rotate(-16 16 16.4)"/><circle cx="28.4" cy="12.4" r="1.5" fill="#ffd478"/></svg><span>CREALM</span></a><p>An original Skyblock RPG for Minecraft Java 1.21.11. Build an island, forge a legend, and defend it with your crew.</p><div class="ipbox "><span class="dot" aria-hidden="true"></span><span class="lbl">Java</span><span class="addr">play.crealm.net</span><button type="button" data-copy="play.crealm.net" aria-label="Copy server address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9.5a1 1 0 0 0 1 1h3.5"/></svg>Copy</button></div></div>
+  <div><h4>Play</h4><nav aria-label="Play"><a href="../#join">How to join</a><a href="../guide/">Player guide</a><a href="../changelog/">Changelog</a><a href="../changelog/1.13.0/">What's new in 1.13.0</a></nav></div>
+  <div><h4>Explore</h4><nav aria-label="Explore"><a href="../#features">Features</a><a href="../#world">The Realm Hub</a><a href="../#trials">The Hollow Circuit</a><a href="../#skins">Skin collections</a></nav></div>
+  <div><h4>Community</h4><nav aria-label="Community"><a href="../forums/">Forums</a><a href="../login/">Log in</a><a href="../login/?mode=signup">Create an account</a></nav></div>
  </div>
-</div></section>
-
-<section id="grow" class="band alt"><div class="wrap">
- <h2>Progression</h2>
- <div class="split">
-  <div>
-   <h3>Eight skills</h3>
-   <p>Your skill levels add up to your Realm Level, which unlocks gear, research and Ascension. Example levels:</p>
-   <div class="bars" aria-hidden="true">
-    <div class="bar">Mining<i style="--w:72%;--c:var(--cyan)"></i>36</div>
-    <div class="bar">Foraging<i style="--w:48%;--c:var(--mint)"></i>24</div>
-    <div class="bar">Farming<i style="--w:56%;--c:var(--gold)"></i>28</div>
-    <div class="bar">Combat<i style="--w:64%;--c:var(--pink)"></i>32</div>
-    <div class="bar">Fishing<i style="--w:30%;--c:var(--violet)"></i>15</div>
-    <div class="bar">Crafting<i style="--w:40%;--c:var(--cyan)"></i>20</div>
-   </div>
-  </div>
-  <div class="grid">
-   <div class="card"><h3>Gear Forge and relics</h3>Forged gear is unbreakable and gains relic XP as you use it. At relic level 3 you choose a permanent evolution path. <code>/forge</code> <code>/relics</code></div>
-   <div class="card"><h3>Augments and artifacts</h3>Hidden artifacts turn up while you gather. Appraise them for fragments, then socket augment cores into your relics. <code>/artifacts</code> <code>/augments</code></div>
-   <div class="card"><h3>Research trees</h3>There are five branches: Mining, Cultivation, Combat, Automation and Defense. Each node has three ranks, bought with resources and Flux. <code>/research</code></div>
-   <div class="card"><h3>Ascension</h3>Ascend at Realm Level 30, 60, 90, 120 and 150 to become Initiate, Vanguard, Paragon, Transcendent and then Celestial. You keep everything and gain permanent bonuses. <code>/ascension</code></div>
-  </div>
- </div>
-</div></section>
-
-<section id="island" class="band"><div class="wrap">
- <div class="split">
-  <figure><img src="../img/west.webp" alt="Render of a district: a funfair with a pink checkered plaza, a tower crane, cherry trees and a beach" width="552" height="486" loading="lazy"><figcaption>Every district is built around paths you can walk. Your own island starts small and grows with you.</figcaption></figure>
-  <div>
-   <h2>Your island</h2>
-   <p>Your island is protected: only your crew can build on it. Invite friends with <code>/is invite &lt;name&gt;</code> (4 members by default), and open it to visitors with <code>/is public</code>.</p>
-   <div class="grid">
-    <div class="card"><h3>Generators</h3>Machines that keep making resources, even while you're away. Upgrade their tiers and storage. <code>/generators</code></div>
-    <div class="card"><h3>Nexus Reactor</h3>A shared island core with 5 tiers. Fuel it for faster generators, more skill XP and extra defense robot slots. <code>/reactor</code></div>
-   </div>
-  </div>
- </div>
-</div></section>
-
-<section id="play" class="band alt"><div class="wrap">
- <h2>Things to do</h2>
- <div class="grid">
-  <div class="card">
-   <div class="sky" aria-hidden="true"><span style="left:30%"></span><span style="left:65%;animation-delay:-.9s"></span><span style="left:95%;animation-delay:-1.7s"></span></div>
-   <h3>Celestial Events</h3>Server-wide events rotate on a timer. <b>Meteorfall</b> has you mine meteor cores, <b>Verdant Nova</b> has you gather crops and logs, and <b>Void Incursion</b> has you fight at the Landing. The top 3 players earn Aether Shards. <code>/event</code>
-  </div>
-  <div class="card">
-   <h3>Island Invasions</h3>
-   <p>Enemy factions land on your island and march on your Nexus Reactor. Fight them off with your crew and your defense robots: the Guard Bot (8 Flux) and the Arc Bot (12 Flux, fires guardian lasers). A destroyed robot is gone for good. <code>/invasion</code></p>
-   <div class="tiers">
-    <div style="background:#5aa36a">Breach</div><div style="background:#3d86c6">Incursion</div><div style="background:#7b5bd6">Assault</div><div style="background:#d0306a">Cataclysm</div><div style="background:#b8860b">Extinction</div>
-   </div>
-  </div>
-  <div class="card"><h3>Hollow Circuit</h3>A solo trial: three waves of enemies, then the Null Sentinel. Win for loot, Combat XP, coins and Flux. <code>/trial</code></div>
-  <div class="card"><h3>Resource mutations</h3>Some hub nodes glow. <b>Charged</b> nodes give double XP, <b>Prismatic</b> give +2 resources, <b>Resonant</b> give +1 Flux, and <b>Celestial</b> give a guaranteed artifact. <code>/mutations</code></div>
-  <div class="card"><h3>Weekly Championships</h3>Five leaderboards that reset weekly: Resource Rush, Circuit Master, Flux Hunter, Industrial Leader and Circuit Champion. The top 3 in each win coins, Flux and Aether Shards. <code>/weekly</code></div>
-  <div class="card"><h3>Daily contracts</h3>Three gathering and combat tasks a day. It's the easiest steady source of Flux for new players. <code>/contracts</code></div>
- </div>
-</div></section>
-
-<section id="trade" class="band"><div class="wrap">
- <div class="split">
-  <div>
-   <h2>Trading and the Bazaar</h2>
-   <p>The <b>Bazaar</b> is a player-run market for all 22 gatherable resources. Prices move with supply and demand, so you can flip items for profit.</p>
-   <p><b class="buy">Buy order:</b> you choose how many and the most you'll pay per item. Your coins are held, and the order fills as sellers meet your price. A higher price fills faster.</p>
-   <p><b class="sell">Sell offer:</b> you choose how many and the least you'll accept. Your items are held, and the offer fills as buyers arrive. A lower price fills faster.</p>
-   <p>Instant buy and sell fill right away at the best available price. Filled orders wait in My Orders, so you can collect even after logging off. Sellers pay a small tax. Open it with <code>/bazaar</code> or at the Bazaar NPC on the plaza.</p>
-  </div>
-  <div class="card">
-   <h3>Diamond · live order book</h3>
-   <div class="book" aria-hidden="true">
-    <div><h4 class="buy">Buy orders</h4><div id="bo"></div></div>
-    <div><h4 class="sell">Sell offers</h4><div id="so"></div></div>
-   </div>
-   <p class="tick" id="tk"></p>
-   <p class="muted" style="font-size:14px;margin:0">Example prices, animated to show how orders match.</p>
-  </div>
- </div>
- <div class="grid" style="margin-top:20px">
-  <div class="card"><h3>Supply Exchange</h3>The NPC shop. It buys and sells fixed lots of 16 resources at set prices, so it's always available. <code>/shop</code></div>
-  <div class="card"><h3>Auction House</h3>Sell forged gear or any item for 24 hours. Hold the item and type <code>/auction sell &lt;price&gt;</code>. Browse listings with <code>/auction</code>.</div>
-  <div class="card"><h3>Vault Bank</h3>Keep your savings apart from your spending wallet. <code>/bank deposit &lt;amount&gt;</code></div>
- </div>
-</div></section>
-
-<section id="pets" class="band alt"><div class="wrap">
- <h2>Companions</h2>
- <p class="lead">Your companion floats beside you as a mini mob and gives a passive bonus. Equip one at a time with <code>/companions</code>.</p>
- <div class="pets" id="pl"></div>
-</div></section>
-
-<section id="ranks" class="band"><div class="wrap">
- <h2>Ranks</h2>
- <p>Ranks show before your name in chat, in tab and on your nametag. CREALM, creator and staff prefixes animate. Use <code>/rank</code> to preview them all.</p>
- <div class="ranks">
-  <span style="color:#8e9bb5">STARDUST</span><span style="color:#ff9a3c">METEOR</span><span style="color:#2bb8d6">COMET</span><span style="color:#d9a400">NOVA</span><span style="color:#e0459f">SUPERNOVA</span><span class="anim">CREALM</span>
- </div>
- <p class="muted">Creators: <b>MEDIA</b> and <b>STREAMER</b>, with the same perks as CREALM. Staff: <b>HELPER</b>, <b>MOD</b>, <b>ADMIN</b> and <b>OWNER</b>. Staff chat shows in red.</p>
-</div></section>
-
-<section id="commands" class="band alt"><div class="wrap">
- <h2>Command list</h2>
- <div class="scroll"><table class="stack">
-  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
-  <tbody id="cmds"></tbody>
- </table></div>
-</div></section>
-</main>
-
-<footer class="band"><p class="logo" style="font-size:40px;margin:0 auto">CREALM</p><p style="margin:6px auto 0" class="muted">See you on the island. Type <code>/menu</code> whenever you're unsure what to do next.</p></footer>
-
-<script>
-{
-const cmds=[["/menu","Command Center with every feature"],["/guide","In-game field guide"],["/is create · /is","Create your island or go home"],["/is invite · accept · kick · leave","Manage your crew"],["/is public · visit <name>","Open your island or visit others"],["/hub","Return to the Atrium"],["/travel","Teleport to a resource district"],["/skills","Skill levels and training tips"],["/collections","Claim collection milestones"],["/forge · /relics","Craft gear and evolve relics"],["/augments · /artifacts","Socket cores and appraise finds"],["/generators","Manage resource generators"],["/reactor · /research","Island reactor and research trees"],["/companions","Equip a companion"],["/contracts","Daily tasks"],["/trial","The Hollow Circuit"],["/event","Celestial Events"],["/invasion · /armory","Island defense and invasion gear"],["/weekly · /leaderboard","Championships and rankings"],["/stats · /ascension","Your stats and permanent progression"],["/bazaar","Buy orders and sell offers"],["/shop · /auction · /bank","NPC shop, auction house, bank"],["/rank","Preview every rank"]];
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-document.getElementById("cmds").innerHTML=cmds.map(([c,d])=>`<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td></tr>`).join("");
-
-const pet=(body,eye)=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${body}<rect x="5" y="6" width="2" height="2" fill="${eye}"/><rect x="9" y="6" width="2" height="2" fill="${eye}"/></svg>`;
-const pets=[
- ["Data Sprite","+10% all skill XP","250 coins",pet('<rect x="4" y="3" width="8" height="8" fill="#55c8ff"/><rect x="1" y="5" width="3" height="4" fill="#bfe9ff"/><rect x="12" y="5" width="3" height="4" fill="#bfe9ff"/>',"#14213a")],
- ["Prism Golem","15% chance of extra ore","500 coins",pet('<rect x="4" y="2" width="8" height="12" fill="#c9cfd6"/><rect x="2" y="7" width="2" height="6" fill="#a9b0b8"/><rect x="12" y="7" width="2" height="6" fill="#a9b0b8"/><rect x="7" y="9" width="2" height="2" fill="#b07de0"/>',"#d0306a")],
- ["Ember Wisp","+10% trial damage","750 coins",pet('<rect x="4" y="3" width="8" height="7" fill="#ffc23a"/><rect x="3" y="11" width="2" height="3" fill="#ff8a1c"/><rect x="7" y="11" width="2" height="4" fill="#ff8a1c"/><rect x="11" y="11" width="2" height="3" fill="#ff8a1c"/>',"#3a1d00")],
- ["Aegis Drone","+10% trial resistance","1,000 coins",pet('<rect x="4" y="4" width="8" height="8" fill="#9fd8ff"/><rect x="2" y="2" width="12" height="2" fill="#e8f6ff"/><rect x="6" y="12" width="4" height="2" fill="#7ab6e0"/>',"#14213a")],
- ["Mini Wither","+12% damage, +5% XP","150 Aether Shards",pet('<rect x="4" y="3" width="8" height="7" fill="#2a2a2e"/><rect x="0" y="4" width="4" height="4" fill="#3a3a40"/><rect x="12" y="4" width="4" height="4" fill="#3a3a40"/><rect x="6" y="10" width="4" height="5" fill="#2a2a2e"/>',"#7ff0ff")],
- ["Mini Bee","+8% skill XP","100 Aether Shards",pet('<rect x="3" y="5" width="10" height="7" fill="#ffd24a"/><rect x="6" y="5" width="2" height="7" fill="#3a2a10"/><rect x="10" y="5" width="2" height="7" fill="#3a2a10"/><rect x="5" y="2" width="6" height="3" fill="#e6f6ff"/>',"#14213a")],
- ["Mini Panda","+10% XP, +10% damage, +5% resistance","250 Aether Shards",pet('<rect x="3" y="3" width="10" height="10" fill="#f4f4f4"/><rect x="2" y="2" width="3" height="3" fill="#222"/><rect x="11" y="2" width="3" height="3" fill="#222"/><rect x="4" y="5" width="4" height="4" fill="#222"/><rect x="8" y="5" width="4" height="4" fill="#222"/><rect x="7" y="10" width="2" height="1" fill="#222"/>',"#fff")]
-];
-document.getElementById("pl").innerHTML=pets.map(([n,b,c,s],i)=>`<div class="pet${i>3?" prem":""}">${s}<strong>${n}</strong><small>${b}</small><br><small>${c}${i>3?" · premium":""}</small></div>`).join("");
-
-// animated order book (example data)
-const bo=document.getElementById("bo"),so=document.getElementById("so"),tk=document.getElementById("tk");
-let buys=[[14.8,120],[14.5,64],[14.1,300]],sells=[[15.2,90],[15.6,200],[16.0,48]];
-const draw=(flash)=>{bo.innerHTML=buys.map((r,i)=>`<div class="row${flash==="b"&&i===0?" flash":""}"><span>${r[1]}x</span><span class="buy">${r[0].toFixed(1)}</span></div>`).join("");so.innerHTML=sells.map((r,i)=>`<div class="row${flash==="s"&&i===0?" flash":""}"><span>${r[1]}x</span><span class="sell">${r[0].toFixed(1)}</span></div>`).join("")};
-draw();
-const moves=[
- ()=>{const q=16;sells[0][1]-=q;tk.textContent=`Instant buy: ${q} Diamond filled from the best sell offer at ${sells[0][0].toFixed(1)}.`;return "s"},
- ()=>{buys.unshift([15.0,40]);buys=buys.slice(0,3);tk.textContent="New buy order: 40 Diamond at 15.0. It's now the best bid.";return "b"},
- ()=>{const q=32;buys[0][1]=Math.max(8,buys[0][1]-q);tk.textContent=`Instant sell: ${q} Diamond sold to the highest buy order at ${buys[0][0].toFixed(1)}.`;return "b"},
- ()=>{sells.unshift([15.1,64]);sells=sells.slice(0,3);tk.textContent="New sell offer: 64 Diamond at 15.1 undercuts the old best offer.";return "s"},
- ()=>{buys=[[14.8,120],[14.5,64],[14.1,300]];sells=[[15.2,90],[15.6,200],[16.0,48]];tk.textContent="The book refills as players place new orders.";return ""}
-];
-let k=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!still)setInterval(()=>{draw(moves[k++%moves.length]())},2600);else tk.textContent="Best bid 14.8, best offer 15.2: the gap between them is the spread flippers trade on.";
-}
-</script>
+ <div class="legal"><span>© 2026 CRealm · crealm.net</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></div>
+ <div class="huge" aria-hidden="true">CREALM</div>
+</div></footer>
 <script src="../assets/vendor/supabase-2.119.2.js" defer></script><script src="../assets/config.js" defer></script><script src="../assets/app.js" defer></script><script src="../assets/site.js" defer></script>
 </body>
 </html>

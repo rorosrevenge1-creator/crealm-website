@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body><div class="sitebar" role="navigation" aria-label="Site"><div class="wrap">
+<body data-root="" data-page="home"><div class="sitebar" role="navigation" aria-label="Site"><div class="wrap">
  <a class="logo" href="">CREALM</a>
  <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <div class="links"><a href="#features">Features</a><a href="guide/">Guide</a><a href="changelog/">Changelog</a><a class="btn" href="#join">Play now</a></div>
+ <div class="links"><a href="#features">Features</a><a href="guide/">Guide</a><a href="changelog/">Changelog</a><a href="forums/">Forums</a><a class="staff-link" href="staff/" hidden>Staff</a><a class="acct" href="login/">Log in</a><a class="btn" href="#join">Play now</a></div>
 </div></div>
 <header class="hero stars"><div class="wrap">
  <div>
@@ -30,7 +30,7 @@
   <div class="join" id="ip"><div class="ipbox"><span class="dot" aria-hidden="true"></span><span>play.crealm.net</span><button type="button" data-copy="play.crealm.net">Copy</button></div><a class="btn ghost" href="guide/">Read the guide</a></div>
   <p class="ver">Running CRealm <a href="changelog/1.9.0/">1.9.0</a>. Join with Minecraft Java Edition 1.21.11.</p>
  </div>
- <figure style="margin:0"><img class="isle" src="img/all-iso.webp" alt="Isometric render of the CRealm hub: a round floating island city with towers, cranes, balloons, a beach and a ring of sea" width="608" height="348" fetchpriority="high"></figure>
+ <figure style="margin:0"><img class="hero-gear" src="img/gear/skin_astral_sword.png" alt="" style="left:2%;top:4%;animation-delay:0s" aria-hidden="true"><img class="hero-gear" src="img/gear/skin_solar_pickaxe.png" alt="" style="right:4%;top:0;animation-delay:-2s" aria-hidden="true"><img class="hero-gear" src="img/gear/starforged_perfected.png" alt="" style="right:0;bottom:14%;animation-delay:-4s" aria-hidden="true"><img class="hero-gear" src="img/gear/skin_glacial_helmet.png" alt="" style="left:6%;bottom:6%;animation-delay:-1s" aria-hidden="true"><img class="isle" src="img/all-iso.webp" alt="Isometric render of the CRealm hub: a round floating island city with towers, cranes, balloons, a beach and a ring of sea" width="608" height="348" fetchpriority="high"></figure>
 </div></header>
 
 <section class="strip" aria-label="CRealm at a glance"><div class="wrap">
@@ -99,6 +99,21 @@
  <p style="margin-top:22px"><a class="btn ghost" href="changelog/">See all 26 releases</a></p>
 </div></section>
 
+<section class="band" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap community">
+ <div class="reveal">
+  <p class="eyebrow" style="color:var(--mint)">Community</p>
+  <h2>Talk with other islanders</h2>
+  <p class="lead">The CRealm forums are the place to get help, trade tips, show off your island, suggest features and report bugs. Make a free account and say hi.</p>
+  <div class="join"><a class="btn" href="forums/">Visit the forums</a><a class="btn ghost" href="login/?mode=signup">Create an account</a></div>
+ </div>
+ <div class="tlist reveal" id="home-threads">
+  <a class="cat" href="forums/"><div><h3>Announcements</h3><p>News and updates from the CRealm team.</p></div></a>
+  <a class="cat" href="forums/"><div><h3>Help and questions</h3><p>Stuck on something? Ask here.</p></div></a>
+  <a class="cat" href="forums/"><div><h3>Island showcase</h3><p>Show off your island builds.</p></div></a>
+  <a class="cat" href="forums/"><div><h3>Suggestions</h3><p>Ideas for new features and changes.</p></div></a>
+ </div>
+</div></section>
+
 <section id="join" class="band cta stars"><div class="wrap">
  <p class="eyebrow">Join the realm</p>
  <h2>Play in under a minute</h2>
@@ -113,9 +128,9 @@
 </main>
 <footer class="foot"><div class="wrap">
  <div><a class="logo" href="">CREALM</a><p style="margin:8px 0 0">A Skyblock RPG for Minecraft Java 1.21.11.</p></div>
- <nav aria-label="Footer"><a href="">Home</a><a href="guide/">Player guide</a><a href="changelog/">Changelog</a><a href="#join">How to join</a></nav>
+ <nav aria-label="Footer"><a href="">Home</a><a href="guide/">Player guide</a><a href="changelog/">Changelog</a><a href="forums/">Forums</a><a href="#join">How to join</a></nav>
  <p style="margin:0;font-size:13.5px">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
 </div></footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/vendor/supabase-2.119.2.js" defer></script><script src="assets/config.js" defer></script><script src="assets/app.js" defer></script><script src="assets/site.js" defer></script><script src="assets/forums.js" defer></script>
 </body>
 </html>

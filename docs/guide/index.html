@@ -115,11 +115,11 @@ footer{background:var(--sky2);text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body data-root="../" data-page="guide">
 <div class="sitebar" role="navigation" aria-label="Site"><div class="wrap">
  <a class="logo" href="../">CREALM</a>
  <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <div class="links"><a href="../#features">Features</a><a href="../guide/" aria-current="page">Guide</a><a href="../changelog/">Changelog</a><a class="btn" href="../#join">Play now</a></div>
+ <div class="links"><a href="../#features">Features</a><a href="../guide/" aria-current="page">Guide</a><a href="../changelog/">Changelog</a><a href="../forums/">Forums</a><a class="staff-link" href="../staff/" hidden>Staff</a><a class="acct" href="../login/">Log in</a><a class="btn" href="../#join">Play now</a></div>
 </div></div>
 
 <header class="band hero">
@@ -326,6 +326,6 @@ let k=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!still)setInterval(()=>{draw(moves[k++%moves.length]())},2600);else tk.textContent="Best bid 14.8, best offer 15.2: the gap between them is the spread flippers trade on.";
 }
 </script>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/vendor/supabase-2.119.2.js" defer></script><script src="../assets/config.js" defer></script><script src="../assets/app.js" defer></script><script src="../assets/site.js" defer></script>
 </body>
 </html>
